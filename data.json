@@ -1,0 +1,147 @@
+{
+  "negocio": "Glow Up Studio",
+  "subtitulo": "Hair & Beauty Studio",
+  "ciudad": "Samborondón",
+  "instagram": "glowupstudio_ec",
+  "tiktok": "glowupstudio.ec",
+  "whatsapp": "593986509669",
+  "whatsapp_visible": "098 650 9669",
+  "demo": {
+    "banner": true,
+    "noindex": true,
+    "texto": "Demo preparado por IGNIS, no es el sitio oficial de Glow Up Studio."
+  },
+  "marca": {
+    "colores_estado": "provisional",
+    "nota_colores": "Paleta provisional tomada del logo (rosa empolvado, crema y dorado). Se confirma con la marca.",
+    "colores": {
+      "rosa": "#e7c3bd",
+      "rosa_oscuro": "#b9837c",
+      "crema": "#f8f1ea",
+      "dorado": "#b08d57",
+      "tinta": "#3a2a2a"
+    }
+  },
+  "fuente_datos": "PLAN_GLOWUPSTUDIO.md, sección 1 (verificado el 1-dic-2026 en el perfil público y en beacons).",
+  "categorias": [
+    {
+      "id": "unas",
+      "nombre": "Uñas",
+      "etiqueta_ig": "Pinterest Nails",
+      "descripcion": "Manicure y pedicure tradicional o semipermanente, soft gel y diseños tipo Pinterest.",
+      "servicios": [
+        { "nombre": "Mani + pedi tradicional", "precio": 14, "precio_tipo": "promo_uees" },
+        { "nombre": "Mani clásico + pedi semipermanente", "precio": 20, "precio_tipo": "promo_uees" },
+        { "nombre": "Mani + pedi semipermanente", "precio": 25, "precio_tipo": "promo_uees" },
+        { "nombre": "Mani efecto ojo de gato", "precio": null },
+        { "nombre": "Soft gel", "precio": null }
+      ]
+    },
+    {
+      "id": "cabello",
+      "nombre": "Cabello",
+      "etiqueta_ig": "Hair",
+      "descripcion": "Cepillados, cortes con estilo, alisado y tratamiento antifrizz orgánico.",
+      "servicios": [
+        { "nombre": "Cepillado", "precio": 15, "precio_tipo": "promo_uees_desde" },
+        { "nombre": "Corte con estilo + lavado + cepillado", "precio": 25, "precio_tipo": "promo_uees" },
+        { "nombre": "Alisado", "precio": null },
+        { "nombre": "Antifrizz orgánico", "precio": null }
+      ]
+    },
+    {
+      "id": "cejas-pestanas",
+      "nombre": "Cejas y pestañas",
+      "etiqueta_ig": "Brows & Lashes",
+      "descripcion": "Diseño de cejas y pestañas. Catálogo completo por confirmar con el estudio.",
+      "servicios": [
+        { "nombre": "Cejas", "precio": null },
+        { "nombre": "Pestañas", "precio": null }
+      ]
+    },
+    {
+      "id": "laser",
+      "nombre": "Láser",
+      "etiqueta_ig": "Laser",
+      "descripcion": "Servicios con láser. Detalle y zonas por confirmar con el estudio.",
+      "servicios": [
+        { "nombre": "Láser (consultar zonas)", "precio": null }
+      ]
+    },
+    {
+      "id": "maquillaje",
+      "nombre": "Maquillaje",
+      "etiqueta_ig": "Makeup",
+      "descripcion": "Maquillaje con @noe_makeupartist.",
+      "servicios": [
+        { "nombre": "Maquillaje con @noe_makeupartist", "precio": null }
+      ]
+    }
+  ],
+  "precio_notas": {
+    "promo_uees": "Precio promo UEES",
+    "promo_uees_desde": "Desde, precio promo UEES",
+    "sin_precio": "Consulta precio"
+  },
+  "franjas": [
+    { "id": "manana", "nombre": "Mañana" },
+    { "id": "tarde", "nombre": "Tarde" }
+  ],
+  "dias_a_mostrar": 10,
+  "horario": null,
+  "horario_nota": "Horario de atención PENDIENTE de confirmar con el estudio.",
+  "promos": [
+    {
+      "id": "uees",
+      "titulo": "Promo estudiantes UEES",
+      "bajada": "Precios especiales para estudiantes de la UEES, con un Aperol Spritz de cortesía.",
+      "items": [
+        { "nombre": "Cepillado", "precio": "desde $15" },
+        { "nombre": "Corte con estilo + lavado + cepillado", "precio": "$25" },
+        { "nombre": "Mani + pedi tradicional", "precio": "$14" },
+        { "nombre": "Mani clásico + pedi semipermanente", "precio": "$20" },
+        { "nombre": "Mani + pedi semipermanente", "precio": "$25" }
+      ],
+      "condiciones": "Para estudiantes UEES. Vigencia y condiciones completas por confirmar con el estudio.",
+      "mensaje_extra": "Soy estudiante UEES y quiero la promo."
+    }
+  ],
+  "antifrizz": {
+    "titulo": "Antifrizz orgánico",
+    "texto": "Hidrata y controla el frizz sin alisar.",
+    "ideal": "Recomendado para niñas y embarazadas.",
+    "categoria": "cabello",
+    "servicio": "Antifrizz orgánico"
+  },
+  "galeria": {
+    "titulo": "Nails, coffee & self-care",
+    "nota": "Ilustraciones referenciales. Se reemplazan por fotos reales del estudio si están de acuerdo.",
+    "items": [
+      { "icono": "nail", "texto": "Pinterest Nails" },
+      { "icono": "hair", "texto": "Hair" },
+      { "icono": "brow", "texto": "Brows" },
+      { "icono": "lash", "texto": "Lashes" },
+      { "icono": "coffee", "texto": "Coffee & self-care" },
+      { "icono": "spark", "texto": "Glow" }
+    ]
+  },
+  "makeup_tienda": {
+    "titulo": "Glow Up Make Up",
+    "texto": "Tu mini Sephora en Ecuador.",
+    "url": "https://beacons.ai/glowupstudio.ec",
+    "url_nota": "Por ahora lleva a su beacons, donde está el enlace \"Glow Up Make Up\" a vercatalogo.com. Cambiar por el enlace directo del catálogo cuando lo confirmen."
+  },
+  "ubicacion": {
+    "lugar": "C.C. Diana Quintana",
+    "ciudad": "Samborondón",
+    "maps_url": "https://www.google.com/maps/search/?api=1&query=C.C.%20Diana%20Quintana%2C%20Samborond%C3%B3n"
+  },
+  "mensajes": {
+    "general": "Hola Glow Up, quiero agendar una cita.",
+    "saludo_cita": "Hola Glow Up, quiero agendar una cita:"
+  },
+  "medicion": {
+    "meta_pixel_id": "",
+    "ga4_id": ""
+  }
+}

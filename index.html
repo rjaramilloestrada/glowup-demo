@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="es-EC">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Glow Up Studio · Hair &amp; Beauty Studio · Demo</title>
+<meta name="description" content="Demo preparado por IGNIS para Glow Up Studio. No es el sitio oficial.">
+<meta name="theme-color" content="#f8f1ea">
+<meta property="og:title" content="Glow Up Studio · Demo">
+<meta property="og:description" content="Demo preparado por IGNIS para Glow Up Studio. No es el sitio oficial.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#agenda">Saltar a agendar cita</a>
+
+<div class="demo-bar" role="note" data-demo-bar>
+  <span data-demo-text>Demo preparado por IGNIS, no es el sitio oficial de Glow Up Studio.</span>
+</div>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="brand" href="#inicio" aria-label="Glow Up Studio, inicio">
+      <span class="mono" aria-hidden="true">GU</span>
+      <span class="brand__txt"><b>Glow Up Studio</b><small>Hair &amp; Beauty</small></span>
+    </a>
+    <nav class="topnav" aria-label="Secciones">
+      <a href="#servicios">Servicios</a>
+      <a href="#promos">Promos</a>
+      <a href="#ubicacion">Ubicación</a>
+    </nav>
+    <a class="btn btn--gold btn--sm" href="#agenda">Agendar</a>
+  </div>
+</header>
+
+<main>
+  <!-- 1. Hero -->
+  <section class="hero" id="inicio" aria-labelledby="hero-t">
+    <div class="hero__glow" aria-hidden="true"></div>
+    <div class="wrap hero__in">
+      <p class="eyebrow">Hair &amp; Beauty Studio · Samborondón</p>
+      <h1 id="hero-t" class="hero__title">Glow Up <em>Studio</em></h1>
+      <p class="hero__lead">Uñas, cabello, cejas, pestañas, láser y maquillaje en el C.C. Diana Quintana. Elige tu servicio y tu cita te llega lista por WhatsApp.</p>
+      <div class="hero__cta">
+        <a class="btn btn--gold" href="#agenda">Agendar cita</a>
+        <a class="btn btn--line" href="#servicios">Ver servicios</a>
+      </div>
+      <ul class="hero__tags" aria-label="Servicios">
+        <li>Pinterest Nails</li><li>Hair</li><li>Brows</li><li>Lashes</li><li>Laser</li><li>Makeup</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 2. Servicios -->
+  <section class="sec" id="servicios" aria-labelledby="serv-t">
+    <div class="wrap">
+      <header class="sec__head">
+        <p class="eyebrow">Qué hacemos</p>
+        <h2 id="serv-t" class="h2">Servicios</h2>
+        <p class="lead">Ordenados por categoría. Toca un servicio para agendarlo.</p>
+      </header>
+      <div class="tabs" role="tablist" aria-label="Categorías" data-serv-tabs></div>
+      <div class="serv" data-serv-panel role="tabpanel" aria-live="polite"></div>
+      <p class="fine" data-precio-nota></p>
+    </div>
+  </section>
+
+  <!-- 3. Agenda tu cita -->
+  <section class="sec sec--rose" id="agenda" aria-labelledby="agenda-t">
+    <div class="wrap">
+      <header class="sec__head">
+        <p class="eyebrow">En un minuto</p>
+        <h2 id="agenda-t" class="h2">Agenda tu cita</h2>
+        <p class="lead">Elige servicio, día y horario. Te abrimos WhatsApp con el pedido de cita ya escrito; el estudio te confirma la hora.</p>
+      </header>
+
+      <form class="agenda" data-form novalidate>
+        <div class="agenda__fields">
+          <fieldset class="step">
+            <legend><span class="step__n">1</span> Categoría</legend>
+            <div class="chips" data-cat-chips></div>
+            <p class="err" data-err="cat" role="alert" hidden>Elige una categoría.</p>
+          </fieldset>
+
+          <fieldset class="step">
+            <legend><span class="step__n">2</span> Servicio</legend>
+            <div class="chips chips--col" data-serv-chips>
+              <p class="hint">Primero elige una categoría.</p>
+            </div>
+            <p class="err" data-err="serv" role="alert" hidden>Elige un servicio.</p>
+          </fieldset>
+
+          <fieldset class="step">
+            <legend><span class="step__n">3</span> Día</legend>
+            <div class="days" data-days role="radiogroup" aria-label="Día"></div>
+            <p class="err" data-err="dia" role="alert" hidden>Elige un día.</p>
+          </fieldset>
+
+          <fieldset class="step">
+            <legend><span class="step__n">4</span> Horario</legend>
+            <div class="chips" data-franjas></div>
+            <p class="hint" data-horario-nota></p>
+            <p class="err" data-err="franja" role="alert" hidden>Elige mañana o tarde.</p>
+          </fieldset>
+
+          <div class="step">
+            <label for="f-nombre"><span class="step__n">5</span> Tu nombre</label>
+            <input id="f-nombre" name="nombre" type="text" autocomplete="given-name" maxlength="60" placeholder="Nombre" enterkeyhint="done">
+            <p class="err" data-err="nombre" role="alert" hidden>Escribe tu nombre.</p>
+          </div>
+
+          <label class="check">
+            <input type="checkbox" data-uees>
+            <span>Soy estudiante UEES (promo)</span>
+          </label>
+        </div>
+
+        <figure class="chat">
+          <figcaption class="chat__cap">Así le llega tu pedido al estudio</figcaption>
+          <div class="phone" aria-hidden="true">
+            <div class="phone__bar">
+              <span class="mono mono--sm">GU</span>
+              <span class="phone__who"><b>Glow Up Studio</b><small data-chat-num></small></span>
+            </div>
+            <div class="phone__body">
+              <div class="bubble" data-bubble></div>
+            </div>
+          </div>
+        </figure>
+
+        <div class="agenda__send">
+          <button class="btn btn--wa btn--block" type="submit">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa"/></svg><span>Pedir cita por WhatsApp</span>
+          </button>
+          <p class="fine fine--c">Es un pedido de cita: la hora exacta la confirma el estudio por WhatsApp.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- 4. Promos -->
+  <section class="sec" id="promos" aria-labelledby="promos-t">
+    <div class="wrap">
+      <header class="sec__head">
+        <p class="eyebrow">Vigentes</p>
+        <h2 id="promos-t" class="h2">Promos</h2>
+      </header>
+      <div data-promos></div>
+    </div>
+  </section>
+
+  <!-- 5. Antifrizz -->
+  <section class="sec sec--cream" id="antifrizz" aria-labelledby="af-t">
+    <div class="wrap af" data-antifrizz></div>
+  </section>
+
+  <!-- 6. Galería -->
+  <section class="sec" id="galeria" aria-labelledby="gal-t">
+    <div class="wrap">
+      <header class="sec__head">
+        <p class="eyebrow">El estudio</p>
+        <h2 id="gal-t" class="h2" data-gal-title></h2>
+      </header>
+      <div class="gal" data-gal></div>
+      <p class="fine" data-gal-nota></p>
+    </div>
+  </section>
+
+  <!-- 7. Glow Up Make Up -->
+  <section class="sec sec--ink" id="makeup" aria-labelledby="mk-t">
+    <div class="wrap mk" data-makeup></div>
+  </section>
+
+  <!-- 8. Ubicación -->
+  <section class="sec" id="ubicacion" aria-labelledby="ub-t">
+    <div class="wrap ub">
+      <header class="sec__head">
+        <p class="eyebrow">Visítanos</p>
+        <h2 id="ub-t" class="h2">Ubicación</h2>
+      </header>
+      <div class="ub__card">
+        <svg class="ub__pin" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pin"/></svg>
+        <p class="ub__lugar" data-ub-lugar></p>
+        <p class="ub__horario"><b>Horario:</b> <span class="pend" data-ub-horario></span></p>
+        <div class="ub__btns">
+          <a class="btn btn--gold" data-maps href="#" target="_blank" rel="noopener">Abrir en Maps</a>
+          <a class="btn btn--line" data-wa="ubicacion" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 9. Pie -->
+<footer class="foot">
+  <div class="wrap foot__in">
+    <p class="foot__brand"><span class="mono mono--sm">GU</span> Glow Up Studio</p>
+    <ul class="foot__links">
+      <li><a data-ig href="#" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-ig"/></svg><span></span></a></li>
+      <li><a data-tt href="#" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-tt"/></svg><span></span></a></li>
+      <li><a data-wa="pie" href="#" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa"/></svg><span data-wa-visible></span></a></li>
+    </ul>
+    <p class="foot__demo" data-demo-text-foot>Demo preparado por IGNIS, no es el sitio oficial de Glow Up Studio.</p>
+    <p class="foot__demo" data-colores-nota></p>
+  </div>
+</footer>
+
+<a class="fab" data-wa="flotante" href="#" target="_blank" rel="noopener" aria-label="Escribir a Glow Up Studio por WhatsApp">
+  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa"/></svg>
+</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.45 15.07L2.5 21.5l4.55-1.07A9.9 9.9 0 1 0 12.04 2zm0 18.03a8.1 8.1 0 0 1-4.14-1.13l-.3-.18-2.7.64.66-2.62-.2-.32a8.12 8.12 0 1 1 6.68 3.61zm4.46-6.08c-.24-.12-1.44-.71-1.66-.79-.22-.08-.39-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.53.06a6.66 6.66 0 0 1-1.95-1.2 7.3 7.3 0 0 1-1.35-1.68c-.14-.24 0-.37.1-.49.11-.11.25-.28.37-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.32-.75-1.81-.2-.47-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.74 2.74 0 0 0-.85 2.04 4.76 4.76 0 0 0 1 2.53c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.1.16 1.52.1.46-.07 1.44-.59 1.64-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zm5 5a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm5.5-1.5h.01"/></symbol>
+  <symbol id="i-tt" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.4 2.6 2.2 4.4 5 4.7"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11zM12 12.2a2.3 2.3 0 1 0 0-4.6 2.3 2.3 0 0 0 0 4.6z"/></symbol>
+</svg>
+
+<script src="app.js" defer></script>
+</body>
+</html>
