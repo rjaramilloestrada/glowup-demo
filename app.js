@@ -521,7 +521,7 @@
 
       /* --- escritorio: cursor y magnéticos --- */
       if (desk && finePtr.matches) {
-        const cur = $('[data-cursor]'), lab = $('[data-cursor-label]');
+        const cur = $('[data-cursor-el]'), lab = $('[data-cursor-label]');
         const qx = g.quickTo(cur, 'x', { duration: .35, ease: 'power3' }), qy = g.quickTo(cur, 'y', { duration: .35, ease: 'power3' });
         addEventListener('mousemove', e => { qx(e.clientX); qy(e.clientY); }, { passive: true });
         document.addEventListener('mouseover', e => {
