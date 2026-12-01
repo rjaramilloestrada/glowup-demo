@@ -96,7 +96,7 @@
     $('[data-horario-nota]').textContent = D.horario ? `Horario: ${D.horario}` : D.horario_nota;
     $('[data-precio-nota]').textContent = 'Los precios visibles son los publicados en la promo para estudiantes UEES; los regulares se confirman con el estudio. Donde no hay precio verificado dice "Consulta precio".';
 
-    const h = D.hero; const hi = $('[data-hero-img]'); hi.src = h.imagen; hi.alt = h.alt;
+    const h = D.hero; const hi = $('[data-hero-img]'); hi.src = h.imagen; hi.alt = h.alt; if (h.lead) $('[data-hero-lead]').textContent = h.lead;
 
     // marquee: dos copias para el bucle
     const items = D.marquee.map(t => `<span class="marq__item">${esc(t)}<b>✱</b></span>`).join('');
@@ -121,7 +121,7 @@
   function renderIndex() {
     const ol = $('[data-index]');
     ol.innerHTML = D.categorias.map((c, ci) => `
-      <li class="irow" data-row="${c.id}" data-img="${esc(c.imagen)}">
+      <li class="irow" data-row="${c.id}" data-img="${esc(c.imagen || '')}">
         <button class="irow__btn" type="button" aria-expanded="false" aria-controls="p-${c.id}" data-cursor="Abrir">
           <span class="irow__n">${pad2(ci + 1)}</span>
           <span class="irow__name">${esc(c.nombre)}<small>${esc(c.etiqueta_ig)} · ${c.servicios.length} ${c.servicios.length === 1 ? 'servicio' : 'servicios'}</small></span>
@@ -130,7 +130,7 @@
         <div class="irow__panel" id="p-${c.id}" role="region" aria-label="${esc(c.nombre)}">
           <div class="irow__inner">
             <div class="irow__body">
-              <div class="irow__img"><img src="${esc(c.imagen)}" alt="Foto referencial: ${esc(c.nombre)}" loading="lazy"><span class="ref">Foto referencial</span></div>
+              ${c.imagen ? `<div class="irow__img"><img src="${esc(c.imagen)}" alt="Foto referencial: ${esc(c.nombre)}" loading="lazy"><span class="ref">Foto referencial</span></div>` : `<div class="irow__img irow__img--type" aria-hidden="true"><span>${esc(c.etiqueta_ig)}</span></div>`}
               <p class="irow__desc">${esc(c.descripcion)}</p>
               <ul class="svc">
                 ${c.servicios.map((s, i) => `
@@ -166,11 +166,11 @@
     if (finePtr.matches && !reduced) {
       const img = $('img', hv);
       let x = 0, y = 0, cx = 0, cy = 0, raf = 0;
-      const loop = () => { cx += (x - cx) * .14; cy += (y - cy) * .14; hv.style.transform = `translate(${cx - 130}px, ${cy - 190}px) ${hv.classList.contains('on') ? 'scale(1)' : 'scale(.85)'}`; raf = requestAnimationFrame(loop); };
+      const loop = () => { cx += (x - cx) * .14; cy += (y - cy) * .14; hv.style.transform = `translate(${cx + 70}px, ${cy - 190}px) ${hv.classList.contains('on') ? 'scale(1)' : 'scale(.85)'}`; raf = requestAnimationFrame(loop); };
       $$('.irow__btn', ol).forEach(b => {
         b.addEventListener('mouseenter', () => {
           const row = b.parentElement;
-          if (row.classList.contains('is-open')) return;
+          if (row.classList.contains('is-open') || !row.dataset.img || row.dataset.img === 'null') return;
           img.src = row.dataset.img; hv.classList.add('on');
           if (!raf) raf = requestAnimationFrame(loop);
         });
@@ -296,7 +296,16 @@
     $('[data-count]').textContent = `${n}/5`;
     $('[data-book-bar]').style.transform = `scaleX(${n / 5})`;
     $('[data-msg-preview]').textContent = buildMessage();
+    perf();
   }
+
+  // Alinea las muescas de la ficha con la línea punteada.
+  function perf() {
+    const t = $('[data-ticket]'), p = $('.ticket__perf');
+    if (t && p && t.offsetHeight) t.style.setProperty('--perf', ((p.offsetTop + 1) / t.offsetHeight * 100).toFixed(2) + '%');
+  }
+  addEventListener('resize', () => D && perf());
+  document.addEventListener('toggle', e => { if (e.target.classList && e.target.classList.contains('ticket__msg')) perf(); }, true);
 
   function showErr(k) { const e = $(`[data-err="${k}"]`); e.hidden = false; e.closest('.bstep').classList.add('is-err'); }
   function clearErr(k) { const e = $(`[data-err="${k}"]`); if (!e) return; e.hidden = true; e.closest('.bstep').classList.remove('is-err'); }
@@ -332,7 +341,7 @@
       <p class="promo__b">${esc(p.bajada)}</p>
       <ul class="menu">${p.items.map(i => `<li><span>${esc(i.nombre)}</span><span class="dots" aria-hidden="true"></span><b>${esc(i.precio)}</b></li>`).join('')}</ul>
       <p class="fine">${esc(p.condiciones)}</p>
-      <button class="btn btn--ink magnetic" type="button" data-promo-go><span>La quiero</span></button>`;
+      <button class="btn btn--ink magnetic" type="button" data-promo-go><span>Reservar con promo</span></button>`;
     $('[data-promo-go]').addEventListener('click', () => {
       state.uees = true; $('[data-uees]').checked = true; update('uees');
       track('whatsapp_click', { origen: 'promo_' + p.id });
@@ -362,10 +371,10 @@
   /* ---------- galería ---------- */
   function renderGaleria() {
     const g = D.galeria;
-    $('[data-gal-title]').innerHTML = esc(g.titulo).replace('self-care', '<i>self-care</i>');
+    $('[data-gal-title]').innerHTML = esc(g.titulo).replace('self-care', '<i class="nw">self\u2011care</i>');
     $('[data-gal-nota]').textContent = g.nota;
     $('[data-gal-track]').innerHTML = g.items.map((it, i) => `
-      <li class="gtile"><figure style="margin:0">
+      <li class="gtile gtile--${esc(it.forma || 'rect')}"><figure style="margin:0">
         <div class="gtile__f"><img src="${esc(it.img)}" alt="${esc(it.alt)}" loading="lazy"></div>
         <figcaption>${esc(it.texto)}<span>${pad2(i + 1)}/${pad2(g.items.length)}</span></figcaption>
       </figure></li>`).join('');
@@ -384,7 +393,9 @@
       const hero = $('#inicio').getBoundingClientRect();
       const ag = $('#agenda').getBoundingClientRect();
       const inAgenda = ag.top < innerHeight * .6 && ag.bottom > innerHeight * .4;
-      mbar.classList.toggle('on', hero.bottom < 0 && !inAgenda);
+      const mk = $('#makeup').getBoundingClientRect();
+      const nearEnd = mk.top < innerHeight * .85;
+      mbar.classList.toggle('on', hero.bottom < 0 && !inAgenda && !nearEnd);
     };
     addEventListener('scroll', onScroll, { passive: true });
     onScroll();
@@ -436,8 +447,8 @@
 
       /* --- hero al hacer scroll --- */
       g.to('[data-hero-img]', { yPercent: -14, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-      g.to('.hero__title .line:nth-child(1)', { xPercent: -8, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-      g.to('.hero__title .line:nth-child(2)', { xPercent: 6, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+      g.to('.hero__title .line:nth-child(1)', { xPercent: -14, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+      g.to('.hero__title .line:nth-child(2)', { xPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
       /* --- marquee con velocidad --- */
       const track = $('[data-marq-track]');
@@ -454,7 +465,7 @@
       });
 
       /* --- intro: palabras que se iluminan --- */
-      g.to('.intro__txt .w', { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: '.intro', start: 'top 75%', end: 'bottom 55%', scrub: .6 } });
+      g.to('.intro__txt .w', { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: '.intro', start: 'top 82%', end: 'bottom 72%', scrub: .5 } });
 
       /* --- títulos de sección --- */
       $$('.shead .ln, .mk__t .ln, .promo__t .ln, .af__t .ln').forEach(el => {
@@ -463,7 +474,8 @@
       $$('.shead__aside, .note').forEach(el => g.from(el, { y: 18, opacity: 0, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 92%' } }));
 
       /* --- índice de servicios --- */
-      g.from('.irow', { y: 40, opacity: 0, duration: 1, stagger: .08, ease: 'power3.out', scrollTrigger: { trigger: '.index', start: 'top 85%' } });
+      g.fromTo('.irow', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 1.1, stagger: .07, ease: 'expo.inOut', clearProps: 'clipPath', scrollTrigger: { trigger: '.index', start: 'top 85%' } });
+      g.from('.irow__name', { yPercent: 60, opacity: 0, duration: 1, stagger: .07, delay: .35, ease: 'expo.out', scrollTrigger: { trigger: '.index', start: 'top 85%' } });
 
       /* --- agenda: el bloque sube y redondea --- */
       g.fromTo('.agenda', { borderRadius: desk ? '80px 80px 0 0' : '40px 40px 0 0' }, { borderRadius: '0px 0px 0 0', ease: 'none', scrollTrigger: { trigger: '.agenda', start: 'top bottom', end: 'top 20%', scrub: true } });
@@ -476,7 +488,7 @@
       const spin = g.to(badge, { rotation: 360, duration: 18, ease: 'none', repeat: -1, transformOrigin: '50% 50%' });
       ST.create({ trigger: '.promo', start: 'top bottom', end: 'bottom top', onUpdate: s => { g.to(spin, { timeScale: 1 + Math.min(Math.abs(s.getVelocity()) / 200, 8), duration: .2, overwrite: true }); g.to(spin, { timeScale: 1, duration: 1, delay: .25 }); } });
       g.from('.badge', { scale: 0, rotate: -120, duration: 1.4, ease: 'back.out(1.6)', scrollTrigger: { trigger: '.promo', start: 'top 70%' } });
-      g.from('.menu li', { y: 24, opacity: 0, duration: .8, stagger: .07, ease: 'power3.out', scrollTrigger: { trigger: '.menu', start: 'top 85%' } });
+      g.fromTo('.menu li', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: .8, stagger: .09, ease: 'power4.out', clearProps: 'clipPath', scrollTrigger: { trigger: '.menu', start: 'top 85%' } });
 
       /* --- antifrizz --- */
       g.fromTo('[data-af-frame]', { clipPath: 'inset(0 0 100% 0 round 0 0 999px 999px)' }, { clipPath: 'inset(0 0 0% 0 round 0 0 999px 999px)', ease: 'none', scrollTrigger: { trigger: '.af', start: 'top 85%', end: 'top 25%', scrub: .6 } });

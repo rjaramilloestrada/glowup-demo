@@ -98,7 +98,7 @@
           "precio": null
         }
       ],
-      "imagen": "assets/img/brows.jpg"
+      "imagen": "assets/img/lashes.jpg"
     },
     {
       "id": "laser",
@@ -111,7 +111,7 @@
           "precio": null
         }
       ],
-      "imagen": "assets/img/hero.jpg"
+      "imagen": null
     },
     {
       "id": "maquillaje",
@@ -124,7 +124,7 @@
           "precio": null
         }
       ],
-      "imagen": "assets/img/lashes.jpg"
+      "imagen": "assets/img/brows.jpg"
     }
   ],
   "precio_notas": {
@@ -191,32 +191,32 @@
       {
         "img": "assets/img/nails2.jpg",
         "texto": "Pinterest Nails",
-        "alt": "Foto referencial: uñas en tonos pastel"
+        "alt": "Foto referencial: uñas en tonos pastel",
+        "forma": "rect"
       },
       {
         "img": "assets/img/coffee.jpg",
         "texto": "Coffee & self-care",
-        "alt": "Foto referencial: manos con una taza de café"
-      },
-      {
-        "img": "assets/img/hair.jpg",
-        "texto": "Hair",
-        "alt": "Foto referencial: cabello largo de espaldas"
+        "alt": "Foto referencial: manos con una taza de café",
+        "forma": "arch"
       },
       {
         "img": "assets/img/brows.jpg",
         "texto": "Brows",
-        "alt": "Foto referencial: primer plano de ojo y ceja"
+        "alt": "Foto referencial: primer plano de ojo y ceja",
+        "forma": "rect"
       },
       {
         "img": "assets/img/lashes.jpg",
         "texto": "Lashes",
-        "alt": "Foto referencial: pestañas"
+        "alt": "Foto referencial: pestañas",
+        "forma": "circle"
       },
       {
         "img": "assets/img/hero.jpg",
         "texto": "Glow",
-        "alt": "Foto referencial: manos con manicura"
+        "alt": "Foto referencial: manos con manicura",
+        "forma": "arch"
       }
     ]
   },
@@ -242,7 +242,8 @@
   "fotos_nota": "Fotos referenciales (Unsplash), no son del estudio. Se reemplazan por fotos reales de Glow Up Studio.",
   "hero": {
     "imagen": "assets/img/hero.jpg",
-    "alt": "Foto referencial: manos con uñas en tono rosa pálido"
+    "alt": "Foto referencial: manos con uñas en tono rosa pálido",
+    "lead": "Tu cita, lista en cinco toques."
   },
   "intro": "Uñas, cabello, cejas, pestañas, láser y maquillaje en un solo lugar. Elige tu servicio aquí y tu cita le llega lista al estudio por WhatsApp.",
   "marquee": [
