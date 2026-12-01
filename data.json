@@ -15,11 +15,11 @@
     "colores_estado": "provisional",
     "nota_colores": "Paleta provisional tomada del logo (rosa empolvado, crema y dorado). Se confirma con la marca.",
     "colores": {
-      "rosa": "#e7c3bd",
-      "rosa_oscuro": "#b9837c",
-      "crema": "#f8f1ea",
-      "dorado": "#b08d57",
-      "tinta": "#3a2a2a"
+      "hueso": "#f4efe9",
+      "tinta": "#1a1412",
+      "rosa": "#e8c6bf",
+      "vino": "#4a2326",
+      "dorado": "#a8834f"
     }
   },
   "fuente_datos": "PLAN_GLOWUPSTUDIO.md, sección 1 (verificado el 1-dic-2026 en el perfil público y en beacons).",
@@ -30,12 +30,31 @@
       "etiqueta_ig": "Pinterest Nails",
       "descripcion": "Manicure y pedicure tradicional o semipermanente, soft gel y diseños tipo Pinterest.",
       "servicios": [
-        { "nombre": "Mani + pedi tradicional", "precio": 14, "precio_tipo": "promo_uees" },
-        { "nombre": "Mani clásico + pedi semipermanente", "precio": 20, "precio_tipo": "promo_uees" },
-        { "nombre": "Mani + pedi semipermanente", "precio": 25, "precio_tipo": "promo_uees" },
-        { "nombre": "Mani efecto ojo de gato", "precio": null },
-        { "nombre": "Soft gel", "precio": null }
-      ]
+        {
+          "nombre": "Mani + pedi tradicional",
+          "precio": 14,
+          "precio_tipo": "promo_uees"
+        },
+        {
+          "nombre": "Mani clásico + pedi semipermanente",
+          "precio": 20,
+          "precio_tipo": "promo_uees"
+        },
+        {
+          "nombre": "Mani + pedi semipermanente",
+          "precio": 25,
+          "precio_tipo": "promo_uees"
+        },
+        {
+          "nombre": "Mani efecto ojo de gato",
+          "precio": null
+        },
+        {
+          "nombre": "Soft gel",
+          "precio": null
+        }
+      ],
+      "imagen": "assets/img/nails2.jpg"
     },
     {
       "id": "cabello",
@@ -43,11 +62,26 @@
       "etiqueta_ig": "Hair",
       "descripcion": "Cepillados, cortes con estilo, alisado y tratamiento antifrizz orgánico.",
       "servicios": [
-        { "nombre": "Cepillado", "precio": 15, "precio_tipo": "promo_uees_desde" },
-        { "nombre": "Corte con estilo + lavado + cepillado", "precio": 25, "precio_tipo": "promo_uees" },
-        { "nombre": "Alisado", "precio": null },
-        { "nombre": "Antifrizz orgánico", "precio": null }
-      ]
+        {
+          "nombre": "Cepillado",
+          "precio": 15,
+          "precio_tipo": "promo_uees_desde"
+        },
+        {
+          "nombre": "Corte con estilo + lavado + cepillado",
+          "precio": 25,
+          "precio_tipo": "promo_uees"
+        },
+        {
+          "nombre": "Alisado",
+          "precio": null
+        },
+        {
+          "nombre": "Antifrizz orgánico",
+          "precio": null
+        }
+      ],
+      "imagen": "assets/img/hair.jpg"
     },
     {
       "id": "cejas-pestanas",
@@ -55,9 +89,16 @@
       "etiqueta_ig": "Brows & Lashes",
       "descripcion": "Diseño de cejas y pestañas. Catálogo completo por confirmar con el estudio.",
       "servicios": [
-        { "nombre": "Cejas", "precio": null },
-        { "nombre": "Pestañas", "precio": null }
-      ]
+        {
+          "nombre": "Cejas",
+          "precio": null
+        },
+        {
+          "nombre": "Pestañas",
+          "precio": null
+        }
+      ],
+      "imagen": "assets/img/brows.jpg"
     },
     {
       "id": "laser",
@@ -65,8 +106,12 @@
       "etiqueta_ig": "Laser",
       "descripcion": "Servicios con láser. Detalle y zonas por confirmar con el estudio.",
       "servicios": [
-        { "nombre": "Láser (consultar zonas)", "precio": null }
-      ]
+        {
+          "nombre": "Láser (consultar zonas)",
+          "precio": null
+        }
+      ],
+      "imagen": "assets/img/hero.jpg"
     },
     {
       "id": "maquillaje",
@@ -74,8 +119,12 @@
       "etiqueta_ig": "Makeup",
       "descripcion": "Maquillaje con @noe_makeupartist.",
       "servicios": [
-        { "nombre": "Maquillaje con @noe_makeupartist", "precio": null }
-      ]
+        {
+          "nombre": "Maquillaje con @noe_makeupartist",
+          "precio": null
+        }
+      ],
+      "imagen": "assets/img/lashes.jpg"
     }
   ],
   "precio_notas": {
@@ -84,10 +133,16 @@
     "sin_precio": "Consulta precio"
   },
   "franjas": [
-    { "id": "manana", "nombre": "Mañana" },
-    { "id": "tarde", "nombre": "Tarde" }
+    {
+      "id": "manana",
+      "nombre": "Mañana"
+    },
+    {
+      "id": "tarde",
+      "nombre": "Tarde"
+    }
   ],
-  "dias_a_mostrar": 10,
+  "dias_a_mostrar": 14,
   "horario": null,
   "horario_nota": "Horario de atención PENDIENTE de confirmar con el estudio.",
   "promos": [
@@ -96,11 +151,26 @@
       "titulo": "Promo estudiantes UEES",
       "bajada": "Precios especiales para estudiantes de la UEES, con un Aperol Spritz de cortesía.",
       "items": [
-        { "nombre": "Cepillado", "precio": "desde $15" },
-        { "nombre": "Corte con estilo + lavado + cepillado", "precio": "$25" },
-        { "nombre": "Mani + pedi tradicional", "precio": "$14" },
-        { "nombre": "Mani clásico + pedi semipermanente", "precio": "$20" },
-        { "nombre": "Mani + pedi semipermanente", "precio": "$25" }
+        {
+          "nombre": "Cepillado",
+          "precio": "desde $15"
+        },
+        {
+          "nombre": "Corte con estilo + lavado + cepillado",
+          "precio": "$25"
+        },
+        {
+          "nombre": "Mani + pedi tradicional",
+          "precio": "$14"
+        },
+        {
+          "nombre": "Mani clásico + pedi semipermanente",
+          "precio": "$20"
+        },
+        {
+          "nombre": "Mani + pedi semipermanente",
+          "precio": "$25"
+        }
       ],
       "condiciones": "Para estudiantes UEES. Vigencia y condiciones completas por confirmar con el estudio.",
       "mensaje_extra": "Soy estudiante UEES y quiero la promo."
@@ -111,18 +181,43 @@
     "texto": "Hidrata y controla el frizz sin alisar.",
     "ideal": "Recomendado para niñas y embarazadas.",
     "categoria": "cabello",
-    "servicio": "Antifrizz orgánico"
+    "servicio": "Antifrizz orgánico",
+    "imagen": "assets/img/hair.jpg"
   },
   "galeria": {
     "titulo": "Nails, coffee & self-care",
-    "nota": "Ilustraciones referenciales. Se reemplazan por fotos reales del estudio si están de acuerdo.",
+    "nota": "Fotos referenciales (Unsplash), no son del estudio. Se reemplazan por fotos reales de Glow Up Studio.",
     "items": [
-      { "icono": "nail", "texto": "Pinterest Nails" },
-      { "icono": "hair", "texto": "Hair" },
-      { "icono": "brow", "texto": "Brows" },
-      { "icono": "lash", "texto": "Lashes" },
-      { "icono": "coffee", "texto": "Coffee & self-care" },
-      { "icono": "spark", "texto": "Glow" }
+      {
+        "img": "assets/img/nails2.jpg",
+        "texto": "Pinterest Nails",
+        "alt": "Foto referencial: uñas en tonos pastel"
+      },
+      {
+        "img": "assets/img/coffee.jpg",
+        "texto": "Coffee & self-care",
+        "alt": "Foto referencial: manos con una taza de café"
+      },
+      {
+        "img": "assets/img/hair.jpg",
+        "texto": "Hair",
+        "alt": "Foto referencial: cabello largo de espaldas"
+      },
+      {
+        "img": "assets/img/brows.jpg",
+        "texto": "Brows",
+        "alt": "Foto referencial: primer plano de ojo y ceja"
+      },
+      {
+        "img": "assets/img/lashes.jpg",
+        "texto": "Lashes",
+        "alt": "Foto referencial: pestañas"
+      },
+      {
+        "img": "assets/img/hero.jpg",
+        "texto": "Glow",
+        "alt": "Foto referencial: manos con manicura"
+      }
     ]
   },
   "makeup_tienda": {
@@ -143,5 +238,19 @@
   "medicion": {
     "meta_pixel_id": "",
     "ga4_id": ""
-  }
+  },
+  "fotos_nota": "Fotos referenciales (Unsplash), no son del estudio. Se reemplazan por fotos reales de Glow Up Studio.",
+  "hero": {
+    "imagen": "assets/img/hero.jpg",
+    "alt": "Foto referencial: manos con uñas en tono rosa pálido"
+  },
+  "intro": "Uñas, cabello, cejas, pestañas, láser y maquillaje en un solo lugar. Elige tu servicio aquí y tu cita le llega lista al estudio por WhatsApp.",
+  "marquee": [
+    "Pinterest Nails",
+    "Hair",
+    "Brows",
+    "Lashes",
+    "Laser",
+    "Makeup"
+  ]
 }
